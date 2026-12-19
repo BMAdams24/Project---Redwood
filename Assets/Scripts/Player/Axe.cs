@@ -28,6 +28,8 @@ public class Axe : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            Debug.Log("Held Log = " + (heldLog != null));
+
             if (heldLog == null)
             {
                 TryPickup();
@@ -35,6 +37,8 @@ public class Axe : MonoBehaviour
 
             else
             {
+                Debug.Log("Dropping Log");
+
                 heldLog.Drop();
                 heldLog = null;
             }
@@ -90,17 +94,6 @@ public class Axe : MonoBehaviour
         }
     }
 
-    public void ClearHeldLog(Log log)
-    {
-        LogCarry carry = log.GetComponent<LogCarry>();
-
-        if (heldLog ==  carry)
-        {
-            Debug.Log("Axe forgot held log");
-            heldLog = null;
-        }
-    }
-
     private void TryRetrieve()
     {
         StorageRack rack = FindAnyObjectByType<StorageRack>();
@@ -126,8 +119,13 @@ public class Axe : MonoBehaviour
 
         rack.RetrieveLog(log);
 
-        heldLog = carry;
-
         carry.PickUp(holdPoint);
+        SetHeldLog(carry);
+    }
+
+    //Tells the axe what log is currently being held
+    public void SetHeldLog(LogCarry log)
+    {
+        heldLog = log;
     }
 }

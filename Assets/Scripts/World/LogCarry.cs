@@ -27,6 +27,13 @@ public class LogCarry : MonoBehaviour
         isHeld = true;
         holdPoint = point;
 
+        Axe axe = FindAnyObjectByType<Axe>();
+
+        if (axe != null)
+        {
+            axe.SetHeldLog(this);
+        }
+
         Rigidbody rb = GetComponent<Rigidbody>();
 
         if (rb != null)
